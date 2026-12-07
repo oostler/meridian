@@ -562,9 +562,14 @@ Promise.all([window.__geo, parsed]).then(([g]) => {
   const s = document.createElement('script'); s.type = 'module'; s.src = 'cloud.js'; document.head.appendChild(s);
 }, () => { document.getElementById('sheet').textContent = 'Could not load the map data. Check your connection and reload.'; });
 if ('serviceWorker' in navigator) {
-  // When a new version installs over an old one, reload once so the update shows now, not on the next visit.
-  const had = !!navigator.serviceWorker.controller; let reloaded = false;
-  navigator.serviceWorker.addEventListener('controllerchange', () => { if (had && !reloaded) { reloaded = true; location.reload(); } });
+  // When a new version installs over an old one, reload once so the update shows now, not on the next visit; but
+  // never under someone already playing (a reload mid-question in a daily counts that question as missed). Once
+  // they've tapped or typed, it waits until the page is in the background with no round open.
+  const had = !!navigator.serviceWorker.controller; let reloaded = false, touched = false, waiting = false;
+  const go = () => { if (!reloaded) { reloaded = true; location.reload(); } };
+  for (const ev of ['pointerdown', 'keydown']) addEventListener(ev, () => { touched = true; }, { capture: true, passive: true });
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (!had) return; if (!touched) go(); else waiting = true; });
+  document.addEventListener('visibilitychange', () => { if (waiting && document.visibilityState === 'hidden' && !document.body.classList.contains('in-round')) go(); });
   navigator.serviceWorker.register('sw.js').catch(() => {});
 }
 </script>
