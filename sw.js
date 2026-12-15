@@ -1,5 +1,5 @@
 // Cache-first service worker: the app works offline, and so do map areas you've already seen.
-const CACHE = 'meridian-b757c9710c08';
+const CACHE = 'meridian-eecc36fe6760';
 const TILES = 'meridian-tiles';
 const CORE = ["./","index.html","geo-live.json","geo-more.json","maplibre-gl.js","manifest.webmanifest","icon.svg","icon-180.png","icon-192.png","icon-512.png"];
 const isTile = url => /arcgis(online)?\.com/.test(url);
