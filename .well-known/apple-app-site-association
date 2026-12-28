@@ -1,0 +1,25 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "HD83D6T236.com.oostler.meridian"
+        ],
+        "components": [
+          {
+            "/": "/",
+            "?": {
+              "ch": "?*"
+            }
+          },
+          {
+            "/": "/",
+            "?": {
+              "vs": "?*"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
